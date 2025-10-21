@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor Artesanal - Vinos Artesanales Únicos</title>
+    <meta name="description" content="Descubre vinos artesanales únicos con sabores extraordinarios. Vino de café, arándanos, aguacado y más.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🍷 Sabor Artesanal</h1>
+                </div>
+                <nav class="nav">
+                    <a href="#inicio" class="nav-link">Inicio</a>
+                    <a href="#productos" class="nav-link">Productos</a>
+                    <a href="#testimonios" class="nav-link">Testimonios</a>
+                    <a href="#compra" class="nav-link">Comprar</a>
+                </nav>
+                <div class="carrito-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="carrito-count" id="carritoCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN HERO / PRINCIPAL -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h2 class="hero-title">Descubre un Mundo de Sabores Únicos</h2>
+            <p class="hero-subtitle">Vinos Artesanales Hechos con Pasión</p>
+            <p class="hero-description">Desde la audacia de nuestro vino de café hasta la frescura exótica del vino azul de arándanos, cada botella es una experiencia inolvidable.</p>
+            <button class="btn btn-primary" onclick="document.getElementById('productos').scrollIntoView({behavior: 'smooth'})">
+                COMPRAR AHORA Y RECIBE UN REGALO
+            </button>
+        </div>
+        <div class="hero-image">
+            <img src="images/vinodecafereal.png" alt="Vino de Café Artesanal" class="hero-wine">
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE PRESENTACIÓN -->
+    <section class="presentacion">
+        <div class="container">
+            <h2 class="section-title">Más que un Vino, una Obra de Arte</h2>
+            <div class="presentacion-content">
+                <div class="presentacion-text">
+                    <p>En Sabor Artesanal, creemos que el vino es una aventura. Fusionamos la tradición vinícola con ingredientes inesperados para crear sabores que sorprenden y deleitan. Cada botella es el resultado de un cuidadoso proceso artesanal, pensado para quienes no temen probar algo nuevo y extraordinario.</p>
+                    <div class="presentacion-features">
+                        <div class="feature">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <h3>Hecho a Mano</h3>
+                            <p>Proceso artesanal cuidadoso</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <h3>Ingredientes Naturales</h3>
+                            <p>Sabores auténticos y puros</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-star"></i>
+                            <h3>Sabores Únicos</h3>
+                            <p>Experiencias inolvidables</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="presentacion-image">
+                    <img src="images/vinotintoseco.png" alt="Vino Tinto Seco">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA DE PRODUCTOS -->
+    <section class="productos" id="productos">
+        <div class="container">
+            <h2 class="section-title">Elige Tu Próxima Experiencia Favorita</h2>
+            <div class="productos-grid">
+                <!-- Producto 1: Vino de Café -->
+                <div class="producto-card">
+                    <div class="producto-image">
+                        <img src="images/vinodecafereal.png" alt="Vino de Café">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Vino de Café Artesanal</h3>
+                        <p class="producto-descripcion">Una fusión audaz de vino tinto con notas robustas de café tostado. Ideal para después de la cena o para acompañar postres de chocolate.</p>
+                        <div class="producto-precio">
+                            <span class="precio">$24.99</span>
+                            <span class="rating">⭐⭐⭐⭐⭐ (45 reseñas)</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="agregarAlCarrito('Vino de Café Artesanal', 24.99, 'images/vinodecafereal.png')">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 2: Vino Azul de Arándanos -->
+                <div class="producto-card">
+                    <div class="producto-image">
+                        <img src="images/wmremove-transformed(1).png" alt="Vino Azul">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Vino Azul de Arándanos</h3>
+                        <p class="producto-descripcion">Vibrante, refrescante y visualmente espectacular. Un sabor afrutado y dulce que captura la esencia de los arándanos frescos. Perfecto para celebraciones.</p>
+                        <div class="producto-precio">
+                            <span class="precio">$26.99</span>
+                            <span class="rating">⭐⭐⭐⭐⭐ (52 reseñas)</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="agregarAlCarrito('Vino Azul de Arándanos', 26.99, 'images/wmremove-transformed(1).png')">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 3: Vino de Aguacate -->
+                <div class="producto-card">
+                    <div class="producto-image">
+                        <img src="images/vinoabocado8años2.png" alt="Vino de Aguacate">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Vino de Aguacate 8 Años</h3>
+                        <p class="producto-descripcion">Sorprendentemente suave y con un cuerpo cremoso único. Un vino blanco semiseco con un final delicado que marida excelente con ensaladas y pescados.</p>
+                        <div class="producto-precio">
+                            <span class="precio">$28.99</span>
+                            <span class="rating">⭐⭐⭐⭐⭐ (38 reseñas)</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="agregarAlCarrito('Vino de Aguacate 8 Años', 28.99, 'images/vinoabocado8años2.png')">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 4: Vino de Cereza -->
+                <div class="producto-card">
+                    <div class="producto-image">
+                        <img src="images/vinodecereza.jpeg" alt="Vino de Cereza">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Vino de Cereza</h3>
+                        <p class="producto-descripcion">Elegante y sofisticado, con un color rosado intenso. Notas frescas de cereza con un toque de dulzura. Perfecto para acompañar carnes blancas y frutas.</p>
+                        <div class="producto-precio">
+                            <span class="precio">$25.99</span>
+                            <span class="rating">⭐⭐⭐⭐⭐ (41 reseñas)</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="agregarAlCarrito('Vino de Cereza', 25.99, 'images/vinodecereza.jpeg')">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 5: Vino Tinto Seco -->
+                <div class="producto-card">
+                    <div class="producto-image">
+                        <img src="images/vinotintoseco.png" alt="Vino Tinto Seco">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Vino Tinto Seco</h3>
+                        <p class="producto-descripcion">Un clásico reinventado. Vino tinto seco con cuerpo completo, notas de frutos rojos y un final persistente. Ideal para acompañar carnes rojas y quesos maduros.</p>
+                        <div class="producto-precio">
+                            <span class="precio">$22.99</span>
+                            <span class="rating">⭐⭐⭐⭐⭐ (56 reseñas)</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="agregarAlCarrito('Vino Tinto Seco', 22.99, 'images/vinotintoseco.png')">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pack Degustación -->
+                <div class="producto-card destacado">
+                    <div class="badge-oferta">OFERTA</div>
+                    <div class="producto-image">
+                        <div class="pack-preview">
+                            <img src="images/vinodecafereal.png" alt="Pack" style="transform: rotate(-15deg); width: 80px;">
+                            <img src="images/wmremove-transformed(1).png" alt="Pack" style="width: 80px;">
+                            <img src="images/vinoabocado8años2.png" alt="Pack" style="transform: rotate(15deg); width: 80px;">
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <h3>Pack Degustación Premium</h3>
+                        <p class="producto-descripcion">Prueba los 5 vinos en una caja especial de degustación. Incluye sacacorchos de regalo y guía de maridaje.</p>
+                        <div class="producto-precio">
+                            <span class="precio-original">$129.95</span>
+                            <span class="precio">$99.99</span>
+                            <span class="descuento">-23%</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="agregarAlCarrito('Pack Degustación Premium', 99.99, 'images/vinodecafereal.png')">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE TESTIMONIOS -->
+    <section class="testimonios" id="testimonios">
+        <div class="container">
+            <h2 class="section-title">Nuestros Clientes lo Confirman</h2>
+            <div class="testimonios-grid">
+                <div class="testimonio-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"¡Nunca había probado algo como el vino de café! Se ha convertido en mi favorito para las reuniones con amigos. Totalmente recomendado."</p>
+                    <p class="testimonio-autor">- Laura G.</p>
+                </div>
+                <div class="testimonio-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"El vino azul fue la estrella de mi fiesta de cumpleaños. Además de delicioso, es precioso. El envío fue rápido y todo llegó perfecto."</p>
+                    <p class="testimonio-autor">- Carlos P.</p>
+                </div>
+                <div class="testimonio-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"Compré el pack de degustación y fue la mejor decisión. Cada vino es una sorpresa. El de aguacate es increíblemente suave."</p>
+                    <p class="testimonio-autor">- Sofía M.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE COMPRA / FORMULARIO -->
+    <section class="compra" id="compra">
+        <div class="container">
+            <h2 class="section-title">¡No te Quedes sin el Tuyo!</h2>
+            <p class="section-subtitle">Completa tu pedido y recibe un sacacorchos de regalo</p>
+            
+            <div class="compra-container">
+                <!-- Resumen del Carrito -->
+                <div class="carrito-resumen">
+                    <h3>Tu Carrito</h3>
+                    <div id="carritoItems" class="carrito-items">
+                        <p class="carrito-vacio">Tu carrito está vacío. Selecciona productos arriba.</p>
+                    </div>
+                    <div class="carrito-totales">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Envío:</span>
+                            <span id="envio">$5.00</span>
+                        </div>
+                        <div class="total-row total-final">
+                            <span>Total:</span>
+                            <span id="total">$5.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de Compra -->
+                <div class="formulario-compra">
+                    <form id="formCompra" onsubmit="procesarCompra(event)">
+                        <h3>Tus Datos de Envío</h3>
+                        
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo *</label>
+                            <input type="text" id="nombre" name="nombre" required placeholder="Juan Pérez">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico *</label>
+                            <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefono">Teléfono (Opcional)</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="+34 123 456 789">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="direccion">Dirección de Envío *</label>
+                            <input type="text" id="direccion" name="direccion" required placeholder="Calle Principal 123">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ciudad">Ciudad *</label>
+                                <input type="text" id="ciudad" name="ciudad" required placeholder="Madrid">
+                            </div>
+                            <div class="form-group">
+                                <label for="codigopostal">Código Postal *</label>
+                                <input type="text" id="codigopostal" name="codigopostal" required placeholder="28001">
+                            </div>
+                        </div>
+
+                        <h3 style="margin-top: 30px;">Método de Pago</h3>
+                        
+                        <div class="metodos-pago">
+                            <label class="metodo-pago">
+                                <input type="radio" name="metodo" value="tarjeta" checked>
+                                <span>💳 Tarjeta de Crédito/Débito</span>
+                            </label>
+                            <label class="metodo-pago">
+                                <input type="radio" name="metodo" value="paypal">
+                                <span>🅿️ PayPal</span>
+                            </label>
+                            <label class="metodo-pago">
+                                <input type="radio" name="metodo" value="transferencia">
+                                <span>🏦 Transferencia Bancaria</span>
+                            </label>
+                        </div>
+
+                        <div class="seguridad-info">
+                            <i class="fas fa-lock"></i>
+                            <span>Pago 100% seguro con encriptación SSL</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large" id="btnComprar">
+                            FINALIZAR MI COMPRA Y RECIBIR MI REGALO
+                        </button>
+
+                        <p class="urgencia-nota">⏰ Oferta del sacacorchos de regalo válida solo para los próximos 50 pedidos. ¡Date prisa!</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sabor Artesanal</h4>
+                    <p>Vinos artesanales únicos, hechos con pasión y dedicación.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#testimonios">Testimonios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Email: info@saborartesanal.com</p>
+                    <p>Teléfono: +34 900 123 456</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sabor Artesanal. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Confirmación -->
+    <div id="modalConfirmacion" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">&times;</span>
+            <h2>¡Pedido Confirmado!</h2>
+            <p>Gracias por tu compra. Recibirás un correo de confirmación en breve.</p>
+            <p id="modalMensaje"></p>
+            <button class="btn btn-primary" onclick="cerrarModal()">Continuar</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+

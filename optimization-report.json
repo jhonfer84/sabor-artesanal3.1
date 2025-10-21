@@ -1,0 +1,35 @@
+{
+  "timestamp": "2025-10-19T19:00:00.206797",
+  "total_size_bytes": 7003778,
+  "total_size_mb": 6.68,
+  "files": {
+    "index.html": 19461,
+    "README.md": 7581,
+    "DEPLOYMENT.md": 6126,
+    ".htaccess": 1182,
+    "index-optimized.html": 20539,
+    ".htaccess-optimized": 5751,
+    "css/styles.css": 17588,
+    "css/styles.min.css": 12949,
+    "css/mobile-optimized.css": 8594,
+    "js/script.js": 9073,
+    "js/script.min.js": 5908,
+    "images/vinoabocado8a\u00f1os2.png": 1646306,
+    "images/vinodecafereal.png": 929958,
+    "images/vinotintoseco.png": 1460078,
+    "images/wmremove-transformed(1).png": 921503,
+    "images/vinodecereza.jpeg": 60971,
+    "images/optimized/vinodecafereal.png": 365468,
+    "images/optimized/vino-blueberry.png": 356566,
+    "images/optimized/vino-abocado.png": 554164,
+    "images/optimized/vino-cereza.jpg": 20662,
+    "images/optimized/vino-tinto.png": 573350
+  },
+  "statistics": {
+    "total_files": 21,
+    "html_files": 2,
+    "css_files": 3,
+    "js_files": 2,
+    "image_files": 10
+  }
+}

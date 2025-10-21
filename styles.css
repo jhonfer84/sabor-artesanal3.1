@@ -1,0 +1,51 @@
+Text file: styles.css
+Latest content with line numbers:
+2	:root {
+3	    --color-primary: #8B0000;
+4	    --color-secondary: #D4AF37;
+5	    --color-dark: #1a1a1a;
+6	    --color-light: #f5f5f5;
+7	    --color-white: #ffffff;
+8	    --color-text: #333333;
+9	    --color-border: #e0e0e0;
+10	    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+11	    --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+12	    --transition: all 0.3s ease;
+13	}
+14	
+15	* {
+16	    margin: 0;
+17	    padding: 0;
+18	    box-sizing: border-box;
+19	}
+20	
+21	html {
+22	    scroll-behavior: smooth;
+23	}
+24	
+25	body {
+26	    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+27	    color: var(--color-text);
+28	    line-height: 1.6;
+29	    background-color: var(--color-white);
+30	}
+31	
+32	.container {
+33	    max-width: 1200px;
+34	    margin: 0 auto;
+35	    padding: 0 20px;
+36	}
+37	
+38	/* ===== HEADER / NAVEGACIÓN ===== */
+39	.header {
+40	    background: linear-gradient(135deg, var(--color-dark) 0%, #2a2a2a 100%);
+41	    color: var(--color-white);
+42	    padding: 15px 0;
+43	    position: sticky;
+44	    top: 0;
+45	    z-index: 100;
+46	    box-shadow: var(--shadow);
+47	}
+48	
+49	.header-content {
+50	    display: flex;

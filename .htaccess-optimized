@@ -1,0 +1,197 @@
+# ===== OPTIMIZACIONES DE RENDIMIENTO =====
+
+# Habilitar reescritura de URLs
+RewriteEngine On
+
+# ===== HTTPS Y SEGURIDAD =====
+
+# Redirigir HTTP a HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Encabezados de seguridad
+<IfModule mod_headers.c>
+    # Prevenir clickjacking
+    Header set X-Frame-Options "SAMEORIGIN"
+    
+    # Prevenir MIME sniffing
+    Header set X-Content-Type-Options "nosniff"
+    
+    # Protección XSS
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Política de seguridad de contenido
+    Header set Content-Security-Policy "default-src 'self' https:; script-src 'self' https: 'unsafe-inline'; style-src 'self' https: 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' https: data:; connect-src 'self' https:;"
+    
+    # Referrer Policy
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ===== COMPRESIÓN GZIP =====
+
+<IfModule mod_deflate.c>
+    # Comprimir HTML, CSS, JavaScript
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/atom+xml
+    AddOutputFilterByType DEFLATE image/svg+xml
+    
+    # Excluir ciertos tipos de archivos
+    SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|woff|woff2)$ no-gzip dont-vary
+</IfModule>
+
+# ===== CACHÉ DEL NAVEGADOR =====
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 week"
+    
+    # HTML - Caché corto (1 semana)
+    ExpiresByType text/html "access plus 1 week"
+    
+    # CSS - Caché largo (1 mes)
+    ExpiresByType text/css "access plus 1 month"
+    
+    # JavaScript - Caché largo (1 mes)
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    
+    # Imágenes - Caché muy largo (1 año)
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    
+    # Fuentes - Caché muy largo (1 año)
+    ExpiresByType font/ttf "access plus 1 year"
+    ExpiresByType font/otf "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType application/font-woff "access plus 1 year"
+    
+    # JSON - Caché corto (1 semana)
+    ExpiresByType application/json "access plus 1 week"
+</IfModule>
+
+# ===== CONTROL DE CACHÉ CON ETAGS =====
+
+<IfModule mod_headers.c>
+    # Habilitar ETag para mejor control de caché
+    Header set ETag "%{TIME_YEAR}%{TIME_MON}%{TIME_MDAY}%{TIME_HOUR}%{TIME_MIN}%{TIME_SEC}"
+</IfModule>
+
+# ===== OPTIMIZACIONES ADICIONALES =====
+
+# Permitir acceso a archivos y carpetas existentes
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Deshabilitar acceso a archivos sensibles
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "\.(env|json|lock|md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ===== OPTIMIZACIÓN DE IMÁGENES =====
+
+# Servir imágenes WebP si están disponibles
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTP_ACCEPT} image/webp
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteCond %{REQUEST_FILENAME}\.webp -f
+    RewriteRule ^(.+)\.(jpe?g|png)$ $1.webp [T=image/webp,L]
+</IfModule>
+
+# Agregar tipo MIME para WebP
+AddType image/webp .webp
+
+# ===== OPTIMIZACIÓN DE FUENTES =====
+
+# Permitir CORS para fuentes
+<IfModule mod_headers.c>
+    <FilesMatch "\.(ttf|ttc|otf|eot|woff|woff2|font\.css)$">
+        Header set Access-Control-Allow-Origin "*"
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+# ===== OPTIMIZACIÓN DE CONEXIÓN =====
+
+# Habilitar Keep-Alive
+<IfModule mod_headers.c>
+    Header set Connection keep-alive
+</IfModule>
+
+# ===== REDIRECCIONES =====
+
+# Redirigir www a no-www (opcional - comentar si prefieres www)
+# RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+# RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+# Redirigir URLs sin extensión a archivos existentes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ index.html [L]
+
+# ===== OPTIMIZACIÓN DE SERVIDOR =====
+
+# Aumentar límite de tiempo de ejecución
+php_value max_execution_time 300
+
+# Aumentar límite de memoria
+php_value memory_limit 256M
+
+# Aumentar tamaño máximo de carga
+php_value upload_max_filesize 50M
+php_value post_max_size 50M
+
+# ===== OPTIMIZACIÓN DE VELOCIDAD =====
+
+# Desabilitar ETags innecesarios
+<IfModule mod_headers.c>
+    Header unset ETag
+    FileETag None
+</IfModule>
+
+# Reducir tiempo de conexión
+<IfModule mod_headers.c>
+    Header set Connection "keep-alive"
+    Header set Keep-Alive "timeout=5, max=100"
+</IfModule>
+
+# ===== OPTIMIZACIÓN DE BUSCADORES =====
+
+# Permitir acceso a robots.txt y sitemap.xml
+<FilesMatch "^(robots\.txt|sitemap\.xml)$">
+    Allow from all
+</FilesMatch>
+
+# ===== OPTIMIZACIÓN DE RENDIMIENTO FINAL =====
+
+# Usar índice de directorio
+DirectoryIndex index.html index-optimized.html index.php
+
+# Desabilitar listado de directorios
+Options -Indexes
+
+# Permitir archivos .htaccess
+<FilesMatch "^\.htaccess$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+

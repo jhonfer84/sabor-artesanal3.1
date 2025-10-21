@@ -1,0 +1,38 @@
+# Dependencias
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+logs/
+*.log
+
+# Directorios temporales
+.temp/
+.tmp/
+dist/
+
+# Archivos de configuración local
+.env.local
+.env.*.local
+
+# Vercel
+.vercel/
+
+# Archivos de compilación
+*.min.js.map
+*.min.css.map
+

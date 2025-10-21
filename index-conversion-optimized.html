@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descubre vinos artesanales únicos con sabores extraordinarios. Vino de café, arándanos, aguacado y más.">
+    <title>Sabor Artesanal - Vinos Artesanales Únicos</title>
+    
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    
+    <link rel="stylesheet" href="css/styles.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    
+    <link rel="preload" as="image" href="images/optimized/vinodecafereal.png">
+    
+    <style>
+        /* Estilos adicionales para optimización de conversión */
+        .checkout-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        
+        .checkout-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .checkout-step.activo .step-number {
+            background: var(--color-primary);
+            color: white;
+        }
+        
+        .checkout-step.completado .step-number {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .step-label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .confianza-banner {
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            border-left: 4px solid #4CAF50;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .confianza-banner i {
+            font-size: 32px;
+            color: #4CAF50;
+        }
+        
+        .confianza-banner h3 {
+            margin: 0 0 5px 0;
+            color: #2e7d32;
+        }
+        
+        .confianza-banner p {
+            margin: 0;
+            color: #558b2f;
+            font-size: 14px;
+        }
+        
+        .urgencia-banner-mejorada {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border: 2px solid #ff9800;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .urgencia-banner-mejorada h3 {
+            color: #e65100;
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+        
+        .countdown-timer {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d84315;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .stock-indicator {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .stock-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        
+        .stock-used {
+            height: 100%;
+            background: linear-gradient(90deg, #ff9800, #f57c00);
+            transition: width 0.3s ease;
+        }
+        
+        .stock-text {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+        
+        .prueba-social {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .prueba-social h4 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .social-activity {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .activity-item {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #666;
+            border-left: 3px solid var(--color-primary);
+        }
+        
+        .activity-item strong {
+            color: #333;
+        }
+        
+        .activity-time {
+            color: #999;
+            font-size: 11px;
+        }
+        
+        .form-section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--color-secondary);
+        }
+        
+        .form-group.requerido label::after {
+            content: " *";
+            color: #d32f2f;
+        }
+        
+        .input-validado {
+            border-color: #4CAF50 !important;
+            background: #f1f8e9;
+        }
+        
+        .input-error {
+            border-color: #d32f2f !important;
+            background: #ffebee;
+        }
+        
+        .error-message {
+            color: #d32f2f;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .error-message.mostrar {
+            display: block;
+        }
+        
+        .checkmark {
+            color: #4CAF50;
+            margin-left: 10px;
+            display: none;
+        }
+        
+        .checkmark.mostrar {
+            display: inline;
+        }
+        
+        .descuento-progresivo {
+            background: linear-gradient(135deg, #f3e5f5 0%, #ede7f6 100%);
+            border: 2px solid #9c27b0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .descuento-progresivo h4 {
+            margin: 0 0 15px 0;
+            color: #6a1b9a;
+        }
+        
+        .descuento-nivel {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        
+        .descuento-nivel.activo {
+            background: #e1bee7;
+            font-weight: bold;
+            color: #6a1b9a;
+        }
+        
+        .btn-pago-alternativo {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .btn-pago-alternativo:hover {
+            border-color: var(--color-primary);
+            background: #f5f5f5;
+        }
+        
+        .btn-pago-alternativo.seleccionado {
+            border-color: var(--color-primary);
+            background: #fff3e0;
+        }
+        
+        .garantia-info {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #0d47a1;
+        }
+        
+        .garantia-info i {
+            margin-right: 10px;
+            color: #1976d2;
+        }
+        
+        @media (max-width: 768px) {
+            .checkout-progress {
+                padding: 15px;
+            }
+            
+            .step-number {
+                width: 35px;
+                height: 35px;
+                line-height: 35px;
+                font-size: 14px;
+            }
+            
+            .confianza-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .countdown-timer {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🍷 Sabor Artesanal</h1>
+                </div>
+                <nav class="nav">
+                    <a href="#inicio" class="nav-link">Inicio</a>
+                    <a href="#productos" class="nav-link">Productos</a>
+                    <a href="#testimonios" class="nav-link">Testimonios</a>
+                    <a href="#compra" class="nav-link">Comprar</a>
+                </nav>
+                <div class="carrito-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="carrito-count" id="carritoCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN HERO / PRINCIPAL -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h2 class="hero-title">Descubre un Mundo de Sabores Únicos</h2>
+            <p class="hero-subtitle">Vinos Artesanales Hechos con Pasión</p>
+            <p class="hero-description">Desde la audacia de nuestro vino de café hasta la frescura exótica del vino azul de arándanos, cada botella es una experiencia inolvidable.</p>
+            <button class="btn btn-primary" onclick="document.getElementById('productos').scrollIntoView({behavior: 'smooth'})">
+                COMPRAR AHORA Y RECIBE UN REGALO
+            </button>
+        </div>
+        <div class="hero-image">
+            <img src="images/optimized/vinodecafereal.png" alt="Vino de Café Artesanal" class="hero-wine" loading="eager">
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE PRESENTACIÓN -->
+    <section class="presentacion">
+        <div class="container">
+            <h2 class="section-title">Más que un Vino, una Obra de Arte</h2>
+            <div class="presentacion-content">
+                <div class="presentacion-text">
+                    <p>En Sabor Artesanal, creemos que el vino es una aventura. Fusionamos la tradición vinícola con ingredientes inesperados para crear sabores que sorprenden y deleitan. Cada botella es el resultado de un cuidadoso proceso artesanal, pensado para quienes no temen probar algo nuevo y extraordinario.</p>
+                    <div class="presentacion-features">
+                        <div class="feature">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <h3>Hecho a Mano</h3>
+                            <p>Proceso artesanal cuidadoso</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <h3>Ingredientes Naturales</h3>
+                            <p>Sabores auténticos y puros</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-star"></i>
+                            <h3>Sabores Únicos</h3>
+                            <p>Experiencias inolvidables</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="presentacion-image">
+                    <img src="images/optimized/vino-tinto.png" alt="Vino Tinto Seco" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA DE PRODUCTOS -->
+    <section class="productos" id="productos">
+        <div class="container">
+            <h2 class="section-title">Elige Tu Próxima Experiencia Favorita</h2>
+            <div class="productos-grid">
+                <!-- Producto 1: Vino de Café -->
+                <div class="producto-card">
+                    <div class="producto-image">
+                        <img src="images/optimized/vinodecafereal.png" alt="Vino de Café" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Vino de Café Artesanal</h3>
+                        <p class="producto-descripcion">Una fusión audaz de vino tinto con notas robustas de café tostado. Ideal para después de la cena o para acompañar postres de chocolate.</p>
+                        <div class="producto-precio">
+                            <span class="precio">$24.99</span>
+                            <span class="rating">⭐⭐⭐⭐⭐ (45 reseñas)</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="agregarAlCarrito('Vino de Café Artesanal', 24.99, 'images/optimized/vinodecafereal.png')">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 2: Vino Azul de Arándanos -->
+                <div class="producto-card">
+                    <div class="producto-image">
+                        <img src="images/optimized/vino-blueberry.png" alt="Vino Azul" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Vino Azul de Arándanos</h3>
+                        <p class="producto-descripcion">Vibrante, refrescante y visualmente espectacular. Un sabor afrutado y dulce que captura la esencia de los arándanos frescos. Perfecto para celebraciones.</p>
+                        <div class="producto-precio">
+                            <span class="precio">$26.99</span>
+                            <span class="rating">⭐⭐⭐⭐⭐ (52 reseñas)</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="agregarAlCarrito('Vino Azul de Arándanos', 26.99, 'images/optimized/vino-blueberry.png')">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 3: Vino de Aguacate -->
+                <div class="producto-card">
+                    <div class="producto-image">
+                        <img src="images/optimized/vino-abocado.png" alt="Vino de Aguacate" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Vino de Aguacate 8 Años</h3>
+                        <p class="producto-descripcion">Sorprendentemente suave y con un cuerpo cremoso único. Un vino blanco semiseco con un final delicado que marida excelente con ensaladas y pescados.</p>
+                        <div class="producto-precio">
+                            <span class="precio">$28.99</span>
+                            <span class="rating">⭐⭐⭐⭐⭐ (38 reseñas)</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="agregarAlCarrito('Vino de Aguacate 8 Años', 28.99, 'images/optimized/vino-abocado.png')">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 4: Vino de Cereza -->
+                <div class="producto-card">
+                    <div class="producto-image">
+                        <img src="images/optimized/vino-cereza.jpg" alt="Vino de Cereza" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Vino de Cereza</h3>
+                        <p class="producto-descripcion">Elegante y sofisticado, con un color rosado intenso. Notas frescas de cereza con un toque de dulzura. Perfecto para acompañar carnes blancas y frutas.</p>
+                        <div class="producto-precio">
+                            <span class="precio">$25.99</span>
+                            <span class="rating">⭐⭐⭐⭐⭐ (41 reseñas)</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="agregarAlCarrito('Vino de Cereza', 25.99, 'images/optimized/vino-cereza.jpg')">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 5: Vino Tinto Seco -->
+                <div class="producto-card">
+                    <div class="producto-image">
+                        <img src="images/optimized/vino-tinto.png" alt="Vino Tinto Seco" loading="lazy">
+                    </div>
+                    <div class="producto-info">
+                        <h3>Vino Tinto Seco</h3>
+                        <p class="producto-descripcion">Un clásico reinventado. Vino tinto seco con cuerpo completo, notas de frutos rojos y un final persistente. Ideal para acompañar carnes rojas y quesos maduros.</p>
+                        <div class="producto-precio">
+                            <span class="precio">$22.99</span>
+                            <span class="rating">⭐⭐⭐⭐⭐ (56 reseñas)</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="agregarAlCarrito('Vino Tinto Seco', 22.99, 'images/optimized/vino-tinto.png')">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pack Degustación -->
+                <div class="producto-card destacado">
+                    <div class="badge-oferta">OFERTA</div>
+                    <div class="producto-image">
+                        <div class="pack-preview">
+                            <img src="images/optimized/vinodecafereal.png" alt="Pack" style="transform: rotate(-15deg); width: 80px;" loading="lazy">
+                            <img src="images/optimized/vino-blueberry.png" alt="Pack" style="width: 80px;" loading="lazy">
+                            <img src="images/optimized/vino-abocado.png" alt="Pack" style="transform: rotate(15deg); width: 80px;" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <h3>Pack Degustación Premium</h3>
+                        <p class="producto-descripcion">Prueba los 5 vinos en una caja especial de degustación. Incluye sacacorchos de regalo y guía de maridaje.</p>
+                        <div class="producto-precio">
+                            <span class="precio-original">$129.95</span>
+                            <span class="precio">$99.99</span>
+                            <span class="descuento">-23%</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="agregarAlCarrito('Pack Degustación Premium', 99.99, 'images/optimized/vinodecafereal.png')">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE TESTIMONIOS -->
+    <section class="testimonios" id="testimonios">
+        <div class="container">
+            <h2 class="section-title">Nuestros Clientes lo Confirman</h2>
+            <div class="testimonios-grid">
+                <div class="testimonio-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"¡Nunca había probado algo como el vino de café! Se ha convertido en mi favorito para las reuniones con amigos. Totalmente recomendado."</p>
+                    <p class="testimonio-autor">- Laura G.</p>
+                </div>
+                <div class="testimonio-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"El vino azul fue la estrella de mi fiesta de cumpleaños. Además de delicioso, es precioso. El envío fue rápido y todo llegó perfecto."</p>
+                    <p class="testimonio-autor">- Carlos P.</p>
+                </div>
+                <div class="testimonio-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"Compré el pack de degustación y fue la mejor decisión. Cada vino es una sorpresa. El de aguacate es increíblemente suave."</p>
+                    <p class="testimonio-autor">- Sofía M.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE COMPRA / FORMULARIO - OPTIMIZADA PARA CONVERSIÓN -->
+    <section class="compra" id="compra">
+        <div class="container">
+            <h2 class="section-title">¡No te Quedes sin el Tuyo!</h2>
+            <p class="section-subtitle">Completa tu pedido en menos de 2 minutos y recibe un sacacorchos de regalo</p>
+            
+            <!-- Barra de Progreso de Checkout -->
+            <div class="checkout-progress">
+                <div class="checkout-step activo" id="step1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Envío</div>
+                </div>
+                <div class="checkout-step" id="step2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Pago</div>
+                </div>
+            </div>
+
+            <div class="compra-container">
+                <!-- Resumen del Carrito -->
+                <div class="carrito-resumen">
+                    <h3>Tu Carrito</h3>
+                    <div id="carritoItems" class="carrito-items">
+                        <p class="carrito-vacio">Tu carrito está vacío. Selecciona productos arriba.</p>
+                    </div>
+                    
+                    <!-- Descuentos Progresivos -->
+                    <div class="descuento-progresivo" id="descuentoProgresivo" style="display: none;">
+                        <h4>🎁 Descuentos por Cantidad</h4>
+                        <div class="descuento-nivel">
+                            <span>1 botella</span>
+                            <span>Sin descuento</span>
+                        </div>
+                        <div class="descuento-nivel">
+                            <span>2-3 botellas</span>
+                            <span>5% descuento</span>
+                        </div>
+                        <div class="descuento-nivel">
+                            <span>4-5 botellas</span>
+                            <span>10% descuento</span>
+                        </div>
+                        <div class="descuento-nivel">
+                            <span>6+ botellas</span>
+                            <span>15% descuento + Envío gratis</span>
+                        </div>
+                    </div>
+                    
+                    <div class="carrito-totales">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Envío:</span>
+                            <span id="envio">$5.00</span>
+                        </div>
+                        <div class="total-row total-final">
+                            <span>Total:</span>
+                            <span id="total">$5.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de Compra - OPTIMIZADO -->
+                <div class="formulario-compra">
+                    <form id="formCompra" onsubmit="procesarCompra(event)">
+                        <!-- PASO 1: INFORMACIÓN DE ENVÍO -->
+                        <div id="paso1" class="paso-checkout">
+                            <h3 class="form-section-title">Tus Datos de Envío</h3>
+                            
+                            <!-- Banner de Confianza -->
+                            <div class="confianza-banner">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h3>Garantía 100% de Satisfacción</h3>
+                                    <p>Si no te encanta, devolvemos tu dinero en 30 días. Sin preguntas.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group requerido">
+                                <label for="nombre">Nombre Completo</label>
+                                <input type="text" id="nombre" name="nombre" required placeholder="Juan Pérez" onblur="validarNombre(this)">
+                                <span class="error-message" id="error-nombre"></span>
+                                <span class="checkmark" id="check-nombre">✓</span>
+                            </div>
+
+                            <div class="form-group requerido">
+                                <label for="email">Correo Electrónico</label>
+                                <input type="email" id="email" name="email" required placeholder="tu@email.com" onblur="validarEmail(this)">
+                                <span class="error-message" id="error-email"></span>
+                                <span class="checkmark" id="check-email">✓</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="telefono">Teléfono (Opcional)</label>
+                                <input type="tel" id="telefono" name="telefono" placeholder="+34 123 456 789">
+                            </div>
+
+                            <div class="form-group requerido">
+                                <label for="direccion">Dirección Completa (Calle, Número, Apartamento)</label>
+                                <input type="text" id="direccion" name="direccion" required placeholder="Calle Principal 123, Apto 4B" onblur="validarDireccion(this)">
+                                <span class="error-message" id="error-direccion"></span>
+                                <span class="checkmark" id="check-direccion">✓</span>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group requerido">
+                                    <label for="ciudad">Ciudad</label>
+                                    <input type="text" id="ciudad" name="ciudad" required placeholder="Madrid" onblur="validarCiudad(this)">
+                                    <span class="error-message" id="error-ciudad"></span>
+                                    <span class="checkmark" id="check-ciudad">✓</span>
+                                </div>
+                                <div class="form-group requerido">
+                                    <label for="codigopostal">Código Postal</label>
+                                    <input type="text" id="codigopostal" name="codigopostal" required placeholder="28001" onblur="validarCodigoPostal(this)">
+                                    <span class="error-message" id="error-codigopostal"></span>
+                                    <span class="checkmark" id="check-codigopostal">✓</span>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-primary" onclick="irAlPaso2()" style="width: 100%; margin-top: 20px;">
+                                Continuar al Pago →
+                            </button>
+                        </div>
+
+                        <!-- PASO 2: MÉTODO DE PAGO -->
+                        <div id="paso2" class="paso-checkout" style="display: none;">
+                            <h3 class="form-section-title">Método de Pago</h3>
+                            
+                            <!-- Prueba Social en Vivo -->
+                            <div class="prueba-social">
+                                <h4>✨ Clientes Comprando Ahora</h4>
+                                <div class="social-activity">
+                                    <div class="activity-item">
+                                        <strong>María L.</strong> acaba de comprar el Pack Degustación
+                                        <span class="activity-time">hace 2 min</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <strong>Juan G.</strong> acaba de comprar Vino de Café
+                                        <span class="activity-time">hace 5 min</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <strong>Ana M.</strong> acaba de comprar Vino Azul
+                                        <span class="activity-time">hace 8 min</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Urgencia Visual Mejorada -->
+                            <div class="urgencia-banner-mejorada">
+                                <h3>🔥 ¡Oferta Limitada!</h3>
+                                <p>Sacacorchos Premium de regalo disponible para los próximos:</p>
+                                <div class="countdown-timer">
+                                    <span id="dias">12</span>d <span id="horas">18</span>h <span id="minutos">45</span>m
+                                </div>
+                                <div class="stock-indicator">
+                                    <div class="stock-bar">
+                                        <div class="stock-used" style="width: 73%"></div>
+                                    </div>
+                                    <div class="stock-text">27 de 50 pedidos completados (54%)</div>
+                                </div>
+                            </div>
+
+                            <!-- Métodos de Pago Mejorados -->
+                            <div style="margin-bottom: 20px;">
+                                <label class="btn-pago-alternativo" onclick="seleccionarPago('tarjeta', this)">
+                                    <input type="radio" name="metodo" value="tarjeta" checked style="display: none;">
+                                    <i class="fas fa-credit-card"></i> Tarjeta de Crédito/Débito
+                                </label>
+                                <label class="btn-pago-alternativo" onclick="seleccionarPago('paypal', this)">
+                                    <input type="radio" name="metodo" value="paypal" style="display: none;">
+                                    <i class="fab fa-paypal"></i> PayPal
+                                </label>
+                                <label class="btn-pago-alternativo" onclick="seleccionarPago('transferencia', this)">
+                                    <input type="radio" name="metodo" value="transferencia" style="display: none;">
+                                    <i class="fas fa-university"></i> Transferencia Bancaria
+                                </label>
+                            </div>
+
+                            <!-- Información de Garantía -->
+                            <div class="garantia-info">
+                                <i class="fas fa-shield-alt"></i>
+                                <span><strong>Pago 100% seguro</strong> con encriptación SSL de 256-bit. Tus datos están protegidos.</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-large" style="width: 100%; margin-top: 20px;">
+                                ✓ COMPLETAR PEDIDO Y RECIBIR REGALO
+                            </button>
+
+                            <button type="button" class="btn btn-secondary" onclick="volverAlPaso1()" style="width: 100%; margin-top: 10px;">
+                                ← Volver a Envío
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sabor Artesanal</h4>
+                    <p>Vinos artesanales únicos, hechos con pasión y dedicación.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#testimonios">Testimonios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Email: info@saborartesanal.com</p>
+                    <p>Teléfono: +34 900 123 456</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sabor Artesanal. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Confirmación -->
+    <div id="modalConfirmacion" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">&times;</span>
+            <h2>¡Pedido Confirmado!</h2>
+            <p>Gracias por tu compra. Recibirás un correo de confirmación en breve.</p>
+            <p id="modalMensaje"></p>
+            <button class="btn btn-primary" onclick="cerrarModal()">Continuar</button>
+        </div>
+    </div>
+
+    <!-- JavaScript Minificado -->
+    <script src="js/script.min.js" defer></script>
+    
+    <!-- Script adicional para optimización de conversión -->
+    <script>
+        // Validaciones en tiempo real
+        function validarNombre(input) {
+            if (input.value.trim().length >= 3) {
+                input.classList.add('input-validado');
+                input.classList.remove('input-error');
+                document.getElementById('check-nombre').classList.add('mostrar');
+                document.getElementById('error-nombre').classList.remove('mostrar');
+            } else {
+                input.classList.add('input-error');
+                input.classList.remove('input-validado');
+                document.getElementById('check-nombre').classList.remove('mostrar');
+                document.getElementById('error-nombre').textContent = 'El nombre debe tener al menos 3 caracteres';
+                document.getElementById('error-nombre').classList.add('mostrar');
+            }
+        }
+
+        function validarEmail(input) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (regex.test(input.value)) {
+                input.classList.add('input-validado');
+                input.classList.remove('input-error');
+                document.getElementById('check-email').classList.add('mostrar');
+                document.getElementById('error-email').classList.remove('mostrar');
+            } else {
+                input.classList.add('input-error');
+                input.classList.remove('input-validado');
+                document.getElementById('check-email').classList.remove('mostrar');
+                document.getElementById('error-email').textContent = 'Email inválido';
+                document.getElementById('error-email').classList.add('mostrar');
+            }
+        }
+
+        function validarDireccion(input) {
+            if (input.value.trim().length >= 5) {
+                input.classList.add('input-validado');
+                input.classList.remove('input-error');
+                document.getElementById('check-direccion').classList.add('mostrar');
+                document.getElementById('error-direccion').classList.remove('mostrar');
+            } else {
+                input.classList.add('input-error');
+                input.classList.remove('input-validado');
+                document.getElementById('check-direccion').classList.remove('mostrar');
+                document.getElementById('error-direccion').textContent = 'Dirección inválida';
+                document.getElementById('error-direccion').classList.add('mostrar');
+            }
+        }
+
+        function validarCiudad(input) {
+            if (input.value.trim().length >= 2) {
+                input.classList.add('input-validado');
+                input.classList.remove('input-error');
+                document.getElementById('check-ciudad').classList.add('mostrar');
+                document.getElementById('error-ciudad').classList.remove('mostrar');
+            } else {
+                input.classList.add('input-error');
+                input.classList.remove('input-validado');
+                document.getElementById('check-ciudad').classList.remove('mostrar');
+                document.getElementById('error-ciudad').textContent = 'Ciudad inválida';
+                document.getElementById('error-ciudad').classList.add('mostrar');
+            }
+        }
+
+        function validarCodigoPostal(input) {
+            const regex = /^\d{5}$/;
+            if (regex.test(input.value)) {
+                input.classList.add('input-validado');
+                input.classList.remove('input-error');
+                document.getElementById('check-codigopostal').classList.add('mostrar');
+                document.getElementById('error-codigopostal').classList.remove('mostrar');
+            } else {
+                input.classList.add('input-error');
+                input.classList.remove('input-validado');
+                document.getElementById('check-codigopostal').classList.remove('mostrar');
+                document.getElementById('error-codigopostal').textContent = 'Código postal inválido (5 dígitos)';
+                document.getElementById('error-codigopostal').classList.add('mostrar');
+            }
+        }
+
+        // Navegación entre pasos
+        function irAlPaso2() {
+            if (validarPaso1()) {
+                document.getElementById('paso1').style.display = 'none';
+                document.getElementById('paso2').style.display = 'block';
+                document.getElementById('step1').classList.remove('activo');
+                document.getElementById('step1').classList.add('completado');
+                document.getElementById('step2').classList.add('activo');
+                document.querySelector('.compra').scrollIntoView({behavior: 'smooth'});
+            }
+        }
+
+        function volverAlPaso1() {
+            document.getElementById('paso1').style.display = 'block';
+            document.getElementById('paso2').style.display = 'none';
+            document.getElementById('step1').classList.add('activo');
+            document.getElementById('step1').classList.remove('completado');
+            document.getElementById('step2').classList.remove('activo');
+            document.querySelector('.compra').scrollIntoView({behavior: 'smooth'});
+        }
+
+        function validarPaso1() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const direccion = document.getElementById('direccion').value.trim();
+            const ciudad = document.getElementById('ciudad').value.trim();
+            const codigopostal = document.getElementById('codigopostal').value.trim();
+
+            if (!nombre || !email || !direccion || !ciudad || !codigopostal) {
+                alert('Por favor, completa todos los campos obligatorios');
+                return false;
+            }
+            return true;
+        }
+
+        function seleccionarPago(metodo, elemento) {
+            document.querySelectorAll('.btn-pago-alternativo').forEach(el => {
+                el.classList.remove('seleccionado');
+            });
+            elemento.classList.add('seleccionado');
+            elemento.querySelector('input').checked = true;
+        }
+
+        // Contador regresivo
+        function iniciarContador() {
+            setInterval(() => {
+                let minutos = parseInt(document.getElementById('minutos').textContent);
+                minutos--;
+                if (minutos < 0) {
+                    minutos = 59;
+                    let horas = parseInt(document.getElementById('horas').textContent);
+                    horas--;
+                    if (horas < 0) {
+                        horas = 23;
+                        let dias = parseInt(document.getElementById('dias').textContent);
+                        dias--;
+                        document.getElementById('dias').textContent = dias;
+                    }
+                    document.getElementById('horas').textContent = horas;
+                }
+                document.getElementById('minutos').textContent = minutos;
+            }, 60000);
+        }
+
+        // Iniciar cuando carga la página
+        window.addEventListener('load', iniciarContador);
+    </script>
+</body>
+</html>
+
